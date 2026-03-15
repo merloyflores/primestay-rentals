@@ -25,7 +25,7 @@ interface RevealProps {
   children: React.ReactNode;
   delay?: number;
   direction?: "up" | "left" | "right";
-  className?: string; // Añadido para poder inyectar clases (como w-full)
+  className?: string; 
 }
 
 // --- COMPONENTE LIGHTBOX OPTIMIZADO ---
@@ -97,7 +97,6 @@ const AnimatedBackground = () => (
   </div>
 );
 
-// CORRECCIÓN: Se ajustaron las clases para que elimine el translate cuando sea visible
 const RevealOnScroll = ({ children, delay = 0, direction = "up", className = "" }: RevealProps) => {
   const [isVisible, setIsVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -181,6 +180,7 @@ const propertiesData = [
 ];
 
 export default function PropiedadesPage() {
+  // CORRECCIÓN PRINCIPAL: Se asigna explícitamente la interfaz al useState
   const [lightbox, setLightbox] = useState<LightboxState>({ 
     isOpen: false, 
     images: [], 
@@ -205,7 +205,6 @@ export default function PropiedadesPage() {
         onNext={() => setLightbox({ ...lightbox, index: (lightbox.index + 1) % lightbox.images.length })}
       />
 
-      {/* CORRECCIÓN: Se agregó overflow-x-hidden al main para evitar el desborde horizontal de toda la página */}
       <main className="relative min-h-screen text-slate-300 pt-32 md:pt-48 pb-20 selection:bg-[#C5A059] selection:text-black overflow-x-hidden w-full">
         <div className="max-w-7xl mx-auto px-4 md:px-6 mb-20 text-center w-full">
           <RevealOnScroll className="w-full">
@@ -214,7 +213,6 @@ export default function PropiedadesPage() {
           </RevealOnScroll>
         </div>
 
-        {/* CORRECCIÓN: Eliminado el overflow-hidden de aquí para que no corte sombras, lo maneja el main */}
         <div className="max-w-7xl mx-auto px-4 sm:px-8 md:px-6 flex flex-col gap-24 md:gap-48 mb-40 w-full">
           {propertiesData.map((property, index) => {
             const isEven = index % 2 === 0;
@@ -257,9 +255,8 @@ export default function PropiedadesPage() {
                   </RevealOnScroll>
                 </div>
 
-                {/* CONTENIDO TEXTUAL CENTRADO EN MÓVIL */}
+                {/* CONTENIDO TEXTUAL */}
                 <div className="w-full lg:w-1/2 max-w-xl flex flex-col items-center lg:items-start text-center lg:text-left mx-auto">
-                  {/* CORRECCIÓN: RevealOnScroll ahora asegura que todo lo de adentro esté forzado al centro en móvil */}
                   <RevealOnScroll direction={isEven ? "right" : "left"} className="w-full flex flex-col items-center lg:items-start">
                     <span className="text-[#C5A059] text-[10px] font-black uppercase tracking-widest mb-4 block w-full text-center lg:text-left">{property.type}</span>
                     <h2 className="text-2xl md:text-5xl font-serif text-white mb-4 leading-tight w-full text-center lg:text-left">{property.name}</h2>
