@@ -149,7 +149,7 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Testimonios Elevados */}
+            {/* Testimonios */}
             <div className="lg:col-span-8 flex flex-col justify-center">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 

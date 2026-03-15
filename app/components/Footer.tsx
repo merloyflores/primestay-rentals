@@ -6,16 +6,17 @@ export default function Footer() {
   return (
     <footer className="bg-black pt-24 pb-12 text-slate-300">
       <div className="max-w-7xl mx-auto px-6">
-        {/* Grid: 1 columna en móvil, 4 en PC */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-16 mb-20 text-center lg:text-left">
+        {/* Grid: Agregado 'items-start' para asegurar que todas las columnas inicien arriba */}
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-16 mb-20 text-center lg:text-left items-start">
           
-          {/* Columna 1: Branding y Redes (Siempre visible) */}
+          {/* Columna 1: Branding y Redes */}
           <div className="flex flex-col items-center lg:items-start lg:col-span-1">
-            <div className="mb-6">
+            {/* Alineación óptica del logo: lg:-mt-2 para que coincida con la altura de los textos h4 */}
+            <div className="mb-8 lg:-mt-2">
               <Image 
-                src="/LogoFondoNegro.jpg" 
+                src="/LogoSinFondo.png" 
                 alt="PrimeStay Rentals" 
-                width={200} 
+                width={150} 
                 height={60} 
                 className="object-contain"
               />
@@ -45,8 +46,8 @@ export default function Footer() {
               Contacto
             </h4>
             <ul className="space-y-6 w-full">
-              <li className="flex flex-col lg:flex-row items-center gap-3">
-                <i className="lni lni-phone text-[#C5A059] text-lg"></i>
+              <li className="flex flex-col lg:flex-row items-center lg:items-start gap-3">
+                <i className="lni lni-phone text-[#C5A059] text-lg lg:mt-1"></i>
                 <div className="flex flex-col">
                   <span className="text-[10px] font-black uppercase text-slate-500">Llámanos</span>
                   <a href="tel:+50660482545" className="text-sm font-bold text-slate-200 hover:text-[#C5A059] transition-colors">
@@ -55,8 +56,8 @@ export default function Footer() {
                 </div>
               </li>
 
-              <li className="flex flex-col lg:flex-row items-center gap-3">
-                <i className="lni lni-envelope text-[#C5A059] text-lg"></i> 
+              <li className="flex flex-col lg:flex-row items-center lg:items-start gap-3">
+                <i className="lni lni-envelope text-[#C5A059] text-lg lg:mt-1"></i> 
                 <div className="flex flex-col">
                   <span className="text-[10px] font-black uppercase text-slate-500">Escríbenos</span>
                   <a href="mailto:primestay.rentals.cr@gmail.com" className="text-sm font-bold text-slate-200 hover:text-[#C5A059] transition-colors break-all px-4 lg:px-0">
@@ -73,7 +74,7 @@ export default function Footer() {
               Ubicación
             </h4>
             <div className="flex flex-col lg:flex-row items-center lg:items-start gap-3 mb-6">
-              <i className="lni lni-map-marker text-[#C5A059] shrink-0 mt-1"></i>
+              <i className="lni lni-map-marker text-[#C5A059] shrink-0 lg:mt-1"></i>
               <p className="text-sm font-bold text-slate-200 leading-relaxed">
                 San José, Costa Rica.<br />
                 <span className="font-medium text-slate-500 text-xs italic">Gestión a nivel nacional.</span>
