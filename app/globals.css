@@ -1,4 +1,7 @@
+@import url('https://cdn.lineicons.com/5.0/lineicons.css');
 @import "tailwindcss";
+
+/* Tailwind directives removed. Make sure to process this file with Tailwind CLI or PostCSS if you want to use Tailwind classes. */
 
 :root {
   --background: #ffffff;
